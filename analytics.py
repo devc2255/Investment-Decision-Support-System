@@ -8,13 +8,15 @@ from datetime import datetime, timedelta
 
 class FinnhubClient:
     def __init__(self):
-        try:
-            default_key = st.secrets.get("FINNHUB_API_KEY", "")
-        except Exception:
-            default_key = ""
+        default_key = os.environ.get("FINNHUB_API_KEY", "")
+        if not default_key:
+            try:
+                default_key = st.secrets.get("FINNHUB_API_KEY", "")
+            except Exception:
+                default_key = ""
         self.api_key = st.session_state.get("finnhub_api_key", default_key)
         self.base_url = "https://finnhub.io/api/v1"
-
+        
     def is_configured(self):
         return bool(self.api_key)
 
