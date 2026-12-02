@@ -18,3 +18,13 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           git push --force https://5axe32:${HF_TOKEN}@huggingface.co/spaces/5axe32/Investment-Decision-Support-System main
+
+      - name: Sync Finnhub Secret to Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: |
+          curl -sf -X POST "https://huggingface.co/api/spaces/5axe32/Investment-Decision-Support-System/secrets" \
+            -H "Authorization: Bearer ${HF_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "{\"key\":\"FINNHUB_API_KEY\",\"value\":\"${FINNHUB_API_KEY}\"}"
